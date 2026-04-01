@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Проверь свой сон</title>
+  <style>
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --panel-2: #1f2937;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --accent: #60a5fa;
+  --accent-2: #22c55e;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --border: rgba(255,255,255,0.08);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(180deg, #0b1220, #111827);
+  color: var(--text);
+}
+.page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 18px 50px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 20px;
+}
+.eyebrow {
+  color: var(--accent);
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: 12px;
+}
+h1 {
+  margin: 0 0 12px;
+  font-size: 42px;
+  line-height: 1.05;
+}
+.subtitle {
+  color: var(--muted);
+  max-width: 720px;
+  font-size: 18px;
+  line-height: 1.55;
+}
+.hero-card, .card {
+  background: rgba(17, 24, 39, 0.92);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.22);
+}
+.hero-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+}
+.badge {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-align: center;
+  font-weight: 700;
+}
+.card {
+  padding: 22px;
+  margin-bottom: 16px;
+}
+.note p, .hint {
+  color: var(--muted);
+  line-height: 1.55;
+}
+.group-title {
+  margin: 22px 0 10px;
+  padding: 12px 14px;
+  background: rgba(96,165,250,.12);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  font-weight: 700;
+}
+.question {
+  padding: 16px;
+  margin: 10px 0;
+  background: rgba(255,255,255,.02);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.question p {
+  margin: 0 0 12px;
+  line-height: 1.45;
+}
+.question label {
+  margin-right: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn {
+  margin-top: 18px;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  padding: 15px 18px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--accent), #38bdf8);
+  color: #08111f;
+}
+.result h2 { margin-top: 0; }
+.result .status {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.result .summary { font-size: 18px; line-height: 1.5; }
+.result ul { line-height: 1.6; }
+.ok { background: rgba(34,197,94,.16); color: #86efac; }
+.warn { background: rgba(245,158,11,.14); color: #fcd34d; }
+.alert { background: rgba(239,68,68,.14); color: #fca5a5; }
+.hidden { display: none; }
+.small {
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  h1 { font-size: 34px; }
+  .subtitle { font-size: 16px; }
+}
+
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Мини-сервис проекта</p>
+        <h1>Проверь свой сон</h1>
+        <p class="subtitle">
+          Короткий чек-лист помогает понять, что сильнее влияет на сон: наследственная
+          предрасположенность или факторы окружающей среды.
+        </p>
+      </div>
+      <div class="hero-card">
+        <div class="badge">10 вопросов</div>
+        <div class="badge">2–3 минуты</div>
+        <div class="badge">Без регистрации</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="card note">
+        <h2>Важно</h2>
+        <p>
+          Этот чек-лист не является медицинской диагностикой. Он нужен для первичной
+          самооценки и помогает понять, на что стоит обратить внимание. Если нарушения
+          сна выражены сильно или длятся долго, лучше обратиться к врачу.
+        </p>
+      </section>
+
+      <form id="quizForm" class="card">
+        <h2>Чек-лист оценки сна</h2>
+        <p class="hint">Отметь вариант ответа для каждого утверждения.</p>
+
+        <div class="group-title">Блок 1. Возможные наследственные факторы</div>
+
+        <div class="question">
+          <p>1. У моих близких родственников есть или были выраженные проблемы со сном.</p>
+          <label><input type="radio" name="q1" value="2" required> Да</label>
+          <label><input type="radio" name="q1" value="0"> Нет</label>
+        </div>
+
+        <div class="question">
+          <p>2. Мне сложно засыпать даже тогда, когда я стараюсь соблюдать режим сна.</p>
+          <label><input type="radio" name="q2" value="2" required> Да</label>
+          <label><input type="radio" name="q2" value="0"> Нет</label>
+        </div>
+
+        <div class="question">
+          <p>3. Я ярко выраженная «сова» или «жаворонок», и мне трудно перестраиваться.</p>
+          <label><input type="radio" name="q3" value="1" required> Да</label>
+          <label><input type="radio" name="q3" value="0"> Нет</label>
+        </div>
+
+        <div class="question">
+          <p>4. Я очень тяжело переношу недосып даже после 1–2 коротких ночей.</p>
+          <label><input type="radio" name="q4" value="1" required> Да</label>
+          <label><input type="radio" name="q4" value="0"> Нет</label>
+        </div>
+
+        <div class="question">
+          <p>5. Проблемы со сном у меня повторяются регулярно, даже когда нагрузка не очень большая.</p>
+          <label><input type="radio" name="q5" value="2" required> Да</label>
+          <label><input type="radio" name="q5" value="0"> Нет</label>
+        </div>
+
+        <div class="group-title">Блок 2. Факторы окружающей среды и образа жизни</div>
+
+        <div class="question">
+          <p>6. Я часто пользуюсь телефоном, компьютером или смотрю экран перед сном.</p>
+          <label><input type="radio" name="q6" value="2" required> Да</label>
+          <label><input type="radio" name="q6" value="0"> Нет</label>
+        </div>
+
+        <div class="question">
+          <p>7. Мой режим сна нестабилен: я ложусь и встаю в разное время.</p>
+          <label><input type="radio" name="q7" value="2" required> Да</label>
+          <label><input type="radio" name="q7" value="0"> Нет</label>
+        </div>
+
+        <div class="question">
+          <p>8. Я часто испытываю стресс, тревожность или сильное эмоциональное напряжение.</p>
+          <label><input type="radio" name="q8" value="2" required> Да</label>
+          <label><input type="radio" name="q8" value="0"> Нет</label>
+        </div>
+
+        <div class="question">
+          <p>9. Я часто засыпаю позже желаемого времени.</p>
+          <label><input type="radio" name="q9" value="1" required> Да</label>
+          <label><input type="radio" name="q9" value="0"> Нет</label>
+        </div>
+
+        <div class="question">
+          <p>10. Днём я часто чувствую сонливость, вялость или нехватку энергии.</p>
+          <label><input type="radio" name="q10" value="1" required> Да</label>
+          <label><input type="radio" name="q10" value="0"> Нет</label>
+        </div>
+
+        <button type="submit" class="btn">Показать результат</button>
+      </form>
+
+      <section id="result" class="card result hidden" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <script>
+const form = document.getElementById('quizForm');
+const result = document.getElementById('result');
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const data = new FormData(form);
+
+  const geneticsScore = ['q1', 'q2', 'q3', 'q4', 'q5']
+    .reduce((sum, key) => sum + Number(data.get(key)), 0);
+  const environmentScore = ['q6', 'q7', 'q8', 'q9', 'q10']
+    .reduce((sum, key) => sum + Number(data.get(key)), 0);
+  const total = geneticsScore + environmentScore;
+
+  let title = '';
+  let cls = '';
+  let summary = '';
+  let advice = [];
+
+  if (geneticsScore >= 6 && geneticsScore >= environmentScore) {
+    title = 'Стоит обратить внимание на возможную наследственную предрасположенность';
+    cls = 'warn';
+    summary = 'У тебя набралось несколько признаков, которые могут быть связаны с устойчивыми особенностями сна и семейной предрасположенностью. Это не диагноз, но такой результат — повод внимательнее отнестись к режиму сна и, при выраженных жалобах, обсудить проблему со специалистом.';
+    advice = [
+      'Обрати внимание, есть ли похожие особенности сна у родственников.',
+      'Веди дневник сна 1–2 недели: время засыпания, пробуждения, самочувствие.',
+      'Если проблемы сохраняются долго, стоит обсудить их с врачом.'
+    ];
+  } else if (environmentScore >= 6 && environmentScore > geneticsScore) {
+    title = 'Основное влияние, вероятно, оказывают факторы окружающей среды';
+    cls = 'alert';
+    summary = 'Судя по ответам, на твой сон сильнее всего влияют режим, стресс и вечерние привычки. Это хорошая новость: такие факторы часто можно скорректировать.';
+    advice = [
+      'Стабилизируй время сна и подъёма хотя бы на 7–10 дней.',
+      'Убери экранные устройства за 1 час до сна.',
+      'Проветривай комнату и постарайся снизить вечерний стресс.'
+    ];
+  } else if (total <= 3) {
+    title = 'Выраженных признаков нарушений сна по чек-листу не выявлено';
+    cls = 'ok';
+    summary = 'По текущим ответам серьёзных сигналов немного. Вероятно, твой сон в пределах нормы, но всё равно полезно соблюдать базовую гигиену сна.';
+    advice = [
+      'Сохраняй стабильный режим сна.',
+      'Не перегружай себя гаджетами вечером.',
+      'Следи за самочувствием в периоды стресса и нагрузок.'
+    ];
+  } else {
+    title = 'Есть смешанные факторы риска';
+    cls = 'warn';
+    summary = 'Похоже, на сон влияют сразу несколько причин: и наследственные особенности, и образ жизни. В такой ситуации полезно сначала скорректировать режим и привычки, а затем оценить, насколько это помогло.';
+    advice = [
+      'Сначала поработай с режимом, гаджетами и вечерней нагрузкой.',
+      'Если улучшений нет, стоит внимательнее отнестись к наследственным факторам.',
+      'Полезно наблюдать за динамикой сна в течение нескольких недель.'
+    ];
+  }
+
+  result.className = 'card result';
+  result.innerHTML = `
+    <div class="status ${cls}">${title}</div>
+    <h2>Результат</h2>
+    <p class="summary">${summary}</p>
+    <p><strong>Баллы по наследственным факторам:</strong> ${geneticsScore}</p>
+    <p><strong>Баллы по факторам среды:</strong> ${environmentScore}</p>
+    <h3>Что можно сделать дальше</h3>
+    <ul>${advice.map(item => `<li>${item}</li>`).join('')}</ul>
+    <p class="small">Чек-лист создан в учебно-исследовательских целях и не заменяет консультацию врача.</p>
+  `;
+
+  result.classList.remove('hidden');
+  result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+</script>
+</body>
+</html>
